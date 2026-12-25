@@ -710,12 +710,11 @@ jobs:
 
               private fun renderMarkdown(src: String): CharSequence {
                   val out = SpannableStringBuilder()
-                  val lines = src.split("
-")
+                  val lines = src.split("\n")
                   var inCode = false
                   for ((idx, raw) in lines.withIndex()) {
                       var line = raw
-                      if (line.trimStart().startsWith("```")) {
+                      if (line.trimStart().startsWith("\x60\x60\x60")) {
                           inCode = !inCode
                           continue
                       }
@@ -741,8 +740,7 @@ jobs:
                               out.setSpan(RelativeSizeSpan(size), start, out.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
                           }
                       }
-                      if (idx < lines.size - 1) out.append("
-")
+                      if (idx < lines.size - 1) out.append("\n")
                   }
                   return out
               }
