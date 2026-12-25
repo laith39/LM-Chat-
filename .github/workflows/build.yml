@@ -1045,4 +1045,404 @@ jobs:
                       val parts = JSONArray()
                       if (i in sendImagesFor) {
                           for (f in m.images) {
-                      
+
+                    val file = File(imgDir, f)
+                    if (!file.exists()) continue
+                    val b64 = Base64.encodeToString(file.readBytes(), Base64.NO_WRAP)
+                    parts.put(JSONObject().put("inline_data", JSONObject().put("mime_type", "image/jpeg").put("data", b64)))
+                }
+            }
+            var t = m.text
+            if (t.isBlank() && m.images.isNotEmpty() && m.role == "user") {
+                t = if (i in sendImagesFor) "حلل هذه الصورة ووصف ما فيها بالتفصيل." else "[صورة أُرسلت سابقاً]"
+            }
+            if (t.isNotBlank()) parts.put(JSONObject().put("text", t))
+            if (parts.length() == 0) continue
+            contents.put(JSONObject().put("role", m.role).put("parts", parts))
+        }
+        val body = JSONObject().put("contents", contents)
+        if (sys.isNotBlank()) {
+            body.put("system_instruction", JSONObject().put("parts", JSONArray().put(JSONObject().put("text", sys))))
+        }
+        body.put("generationConfig", JSONObject().put("temperature", temp.toDouble()))
+        return body
+    }
+
+    private fun extractText(o: JSONObject): String {
+        val cands = o.optJSONArray("candidates") ?: return ""
+        if (cands.length() == 0) return ""
+        val parts = cands.getJSONObject(0).optJSONObject("content")?.optJSONArray("parts") ?: return ""
+        val sb = StringBuilder()
+        for (i in 0 until parts.length()) {
+            val p = parts.getJSONObject(i)
+            if (p.optBoolean("thought", false)) continue
+            sb.append(p.optString("text", ""))
+        }
+        return sb.toString()
+    }
+
+    private fun friendlyError(code: Int, body: String): String {
+        val msg = try {
+            JSONObject(body).optJSONObject("error")?.optString("message") ?: ""
+        } catch (e: Exception) { body }
+        val hint = when {
+            code == 429 -> "تجاوزت الحد المسموح من الطلبات، انتظر قليلاً ثم أعد المحاولة."
+            code == 401 || code == 403 || msg.contains("API key", true) -> "تحقق من مفتاح API في الإعدادات."
+            code == 404 -> "اسم الموديل غير صحيح، غيّره من الإعدادات."
+            code == 503 -> "الخادم مشغول حالياً، أعد المحاولة بعد قليل."
+            else -> ""
+        }
+        return "خطأ ($code)\n$msg\n$hint".trim()
+    }
+
+    // ---------- شاشة المحادثات المحفوظة ----------
+    private fun showHistory() {
+        screen = "history"
+        settingsSaver = null
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(cBg)
+        }
+        val bar = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(4), dp(6), dp(4), dp(6))
+        }
+        bar.addView(iconBtn(backSymbol()) { showChat() })
+        bar.addView(tv("المحادثات", 18f, cText, true).apply {
+            setPadding(dp(4), 0, dp(4), 0)
+            layoutParams = LinearLayout.LayoutParams(0, WRAP, 1f)
+        })
+        bar.addView(iconBtn("⚙️") { showSettings() })
+        root.addView(bar)
+        root.addView(divider())
+
+        root.addView(tv("＋  محادثة جديدة", 15f, Color.WHITE, true).apply {
+            gravity = Gravity.CENTER
+            background = rounded(cAccent, 14)
+            setPadding(dp(16), dp(12), dp(16), dp(12))
+            layoutParams = LinearLayout.LayoutParams(MATCH, WRAP).apply { setMargins(dp(12), dp(12), dp(12), dp(6)) }
+            setOnClickListener { newChat() }
+        })
+
+        val search = EditText(this).apply {
+            hint = "🔍 ابحث في المحادثات"
+            setTextColor(cText)
+            setHintTextColor(cMuted)
+            textSize = 14.5f
+            setSingleLine(true)
+            background = rounded(cSurface2, 14)
+            setPadding(dp(14), dp(10), dp(14), dp(10))
+            layoutParams = LinearLayout.LayoutParams(MATCH, WRAP).apply { setMargins(dp(12), dp(6), dp(12), dp(6)) }
+        }
+        root.addView(search)
+
+        val list = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(12), dp(4), dp(12), dp(12))
+        }
+        root.addView(ScrollView(this).apply {
+            layoutParams = LinearLayout.LayoutParams(MATCH, 0, 1f)
+            addView(list)
+        })
+
+        fun fill(q: String) {
+            list.removeAllViews()
+            val items = chats.filter { q.isBlank() || it.title.contains(q, true) }.sortedByDescending { it.updated }
+            if (items.isEmpty()) {
+                list.addView(tv(if (chats.isEmpty()) "لا توجد محادثات محفوظة بعد" else "لا توجد نتائج", 14f, cMuted).apply {
+                    gravity = Gravity.CENTER
+                    setPadding(0, dp(40), 0, 0)
+                })
+            } else {
+                for (c in items) list.addView(historyRow(c) { fill(search.text.toString()) })
+            }
+            applyFont(list)
+        }
+
+        search.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, st: Int, c: Int, a: Int) {}
+            override fun onTextChanged(s: CharSequence?, st: Int, b: Int, c: Int) { fill(s?.toString() ?: "") }
+            override fun afterTextChanged(s: Editable?) {}
+        })
+
+        setScreen(root)
+        fill("")
+    }
+
+    private fun historyRow(c: Chat, refresh: () -> Unit): View {
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(14), dp(8), dp(6), dp(8))
+            background = rounded(if (c === current) Color.parseColor("#1A2640") else cSurface, 14)
+            layoutParams = LinearLayout.LayoutParams(MATCH, WRAP).apply { setMargins(0, dp(4), 0, dp(4)) }
+            setOnClickListener { openChat(c) }
+        }
+        val col = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(0, WRAP, 1f)
+        }
+        col.addView(tv(c.title.ifBlank { "محادثة" }, 15f, cText, true).apply {
+            maxLines = 1
+            ellipsize = TextUtils.TruncateAt.END
+            textAlignment = View.TEXT_ALIGNMENT_TEXT_START
+        })
+        col.addView(tv(DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(c.updated)), 11.5f, cMuted).apply {
+            textAlignment = View.TEXT_ALIGNMENT_TEXT_START
+        })
+        row.addView(col)
+        row.addView(iconBtn("✏️", 16f) { renameChat(c, refresh) })
+        row.addView(iconBtn("🗑", 16f) {
+            confirm("حذف المحادثة؟", "سيتم حذف هذه المحادثة نهائياً.") {
+                deleteChat(c)
+                refresh()
+            }
+        })
+        return row
+    }
+
+    private fun renameChat(c: Chat, refresh: () -> Unit) {
+        val et = EditText(this).apply {
+            setText(c.title)
+            setSingleLine(true)
+            setTextColor(Color.WHITE)
+            setPadding(dp(20), dp(12), dp(20), dp(12))
+        }
+        val d = AlertDialog.Builder(this, AlertDialog.THEME_DEVICE_DEFAULT_DARK)
+            .setTitle("إعادة تسمية")
+            .setView(et)
+            .setPositiveButton("حفظ") { _, _ ->
+                val t = et.text.toString().trim()
+                if (t.isNotEmpty()) {
+                    c.title = t
+                    saveChats()
+                    refresh()
+                }
+            }
+            .setNegativeButton("إلغاء", null)
+            .show()
+        d.window?.decorView?.let { applyFont(it) }
+    }
+              // ---------- شاشة الإعدادات ----------
+          private fun section(title: String): TextView =
+              tv(title, 13f, cAccent, true).apply { setPadding(dp(4), dp(20), dp(4), dp(8)) }
+
+          private fun field(hintText: String, value: String): EditText = EditText(this).apply {
+              this.hint = hintText
+              setText(value)
+              setTextColor(cText)
+              setHintTextColor(cMuted)
+              textSize = 15f
+              background = rounded(cSurface2, 12)
+              setPadding(dp(14), dp(12), dp(14), dp(12))
+              layoutParams = LinearLayout.LayoutParams(MATCH, WRAP).apply { setMargins(0, dp(4), 0, dp(4)) }
+          }
+
+          private fun note(t: String): TextView = tv(t, 12.5f, cMuted).apply {
+              setPadding(dp(4), dp(2), dp(4), dp(4))
+              textAlignment = View.TEXT_ALIGNMENT_TEXT_START
+          }
+
+          private fun actionButton(label: String, bg: Int, onClick: () -> Unit): TextView =
+              tv(label, 15f, Color.WHITE, true).apply {
+                  gravity = Gravity.CENTER
+                  background = rounded(bg, 12)
+                  setPadding(dp(16), dp(12), dp(16), dp(12))
+                  layoutParams = LinearLayout.LayoutParams(MATCH, WRAP).apply { setMargins(0, dp(6), 0, dp(6)) }
+                  setOnClickListener { onClick() }
+              }
+
+          private fun seek(max: Int, progress: Int, onChange: (Int) -> Unit): SeekBar = SeekBar(this).apply {
+              this.max = max
+              this.progress = progress
+              progressTintList = ColorStateList.valueOf(cAccent)
+              thumbTintList = ColorStateList.valueOf(cAccent)
+              layoutParams = LinearLayout.LayoutParams(MATCH, WRAP).apply { setMargins(0, dp(4), 0, dp(8)) }
+              setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                  override fun onProgressChanged(s: SeekBar?, p: Int, fromUser: Boolean) { onChange(p) }
+                  override fun onStartTrackingTouch(s: SeekBar?) {}
+                  override fun onStopTrackingTouch(s: SeekBar?) {}
+              })
+          }
+
+          private fun fmt1(v: Float): String = String.format(Locale.US, "%.1f", v)
+
+          private fun leaveSettings() {
+              settingsSaver?.invoke()
+              settingsSaver = null
+              showChat()
+          }
+
+          private fun showSettings() {
+              screen = "settings"
+              val root = LinearLayout(this).apply {
+                  orientation = LinearLayout.VERTICAL
+                  setBackgroundColor(cBg)
+              }
+              val bar = LinearLayout(this).apply {
+                  orientation = LinearLayout.HORIZONTAL
+                  gravity = Gravity.CENTER_VERTICAL
+                  setPadding(dp(4), dp(6), dp(4), dp(6))
+              }
+              bar.addView(iconBtn(backSymbol()) { leaveSettings() })
+              bar.addView(tv("الإعدادات", 18f, cText, true).apply { setPadding(dp(4), 0, dp(4), 0) })
+              root.addView(bar)
+              root.addView(divider())
+
+              val body = LinearLayout(this).apply {
+                  orientation = LinearLayout.VERTICAL
+                  setPadding(dp(16), dp(4), dp(16), dp(30))
+              }
+              root.addView(ScrollView(this).apply {
+                  layoutParams = LinearLayout.LayoutParams(MATCH, 0, 1f)
+                  addView(body)
+              })
+
+              // --- الاتصال ---
+              body.addView(section("الاتصال بـ Gemini"))
+              val keyField = field("مفتاح API", apiKey).apply {
+                  inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+                  transformationMethod = PasswordTransformationMethod.getInstance()
+              }
+              body.addView(keyField)
+              var shown = false
+              body.addView(tv("👁 إظهار / إخفاء المفتاح", 13f, cMuted).apply {
+                  setPadding(dp(4), dp(6), dp(4), dp(6))
+                  setOnClickListener {
+                      shown = !shown
+                      keyField.transformationMethod = if (shown) null else PasswordTransformationMethod.getInstance()
+                  }
+              })
+              body.addView(note("احصل على مفتاح مجاني من aistudio.google.com/apikey. يُحفظ على جهازك فقط، وتدخله مرة واحدة."))
+              val modelField = field("اسم الموديل", modelName)
+              body.addView(modelField)
+              body.addView(note("مثال: gemini-3.5-flash"))
+              val testResult = tv("", 13f, cMuted).apply {
+                  textAlignment = View.TEXT_ALIGNMENT_TEXT_START
+                  setPadding(dp(4), dp(6), dp(4), dp(6))
+                  setTextIsSelectable(true)
+              }
+              body.addView(actionButton("اختبار الاتصال", cSurface2) {
+                  val k = keyField.text.toString().trim()
+                  val m = modelField.text.toString().trim().ifEmpty { "gemini-3.5-flash" }
+                  if (k.isEmpty()) {
+                      testResult.text = "أدخل المفتاح أولاً"
+                      testResult.setTextColor(cDanger)
+                      return@actionButton
+                  }
+                  testResult.text = "جارٍ الاختبار..."
+                  testResult.setTextColor(cMuted)
+                  scope.launch(Dispatchers.IO) {
+                      var msg = ""
+                      var ok = false
+                      var conn: HttpURLConnection? = null
+                      try {
+                          val reqBody = JSONObject().put("contents", JSONArray().put(
+                              JSONObject().put("role", "user").put("parts", JSONArray().put(JSONObject().put("text", "Reply with: OK")))
+                          ))
+                          val url = URL("https://generativelanguage.googleapis.com/v1beta/models/$m:generateContent")
+                          conn = url.openConnection() as HttpURLConnection
+                          conn.requestMethod = "POST"
+                          conn.connectTimeout = 20000
+                          conn.readTimeout = 40000
+                          conn.setRequestProperty("Content-Type", "application/json")
+                          conn.setRequestProperty("x-goog-api-key", k)
+                          conn.doOutput = true
+                          conn.outputStream.use { it.write(reqBody.toString().toByteArray(Charsets.UTF_8)) }
+                          val code = conn.responseCode
+                          if (code == 200) {
+                              ok = true
+                              msg = "✅ المفتاح والموديل يعملان بنجاح"
+                          } else {
+                              msg = friendlyError(code, conn.errorStream?.bufferedReader()?.readText() ?: "")
+                          }
+                      } catch (e: Exception) {
+                          msg = "فشل الاتصال: ${e.localizedMessage}"
+                      } finally {
+                          try { conn?.disconnect() } catch (e: Exception) { }
+                      }
+                      val finalMsg = msg
+                      val finalOk = ok
+                      withContext(Dispatchers.Main) {
+                          testResult.text = finalMsg
+                          testResult.setTextColor(if (finalOk) Color.parseColor("#4CAF50") else cDanger)
+                      }
+                  }
+              })
+              body.addView(testResult)
+
+              // --- السلوك ---
+              body.addView(section("سلوك الذكاء الاصطناعي"))
+              val instrField = field("تعليمات مخصصة (اختياري)", instructions).apply {
+                  inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE
+                  minLines = 3
+                  gravity = Gravity.TOP
+              }
+              body.addView(instrField)
+              body.addView(note("مثال: أجب دائماً بالعربية وباختصار. تُرسل مع كل محادثة."))
+              val tempLabel = tv("الإبداع (Temperature): ${fmt1(temperature)}", 14f).apply {
+                  setPadding(dp(4), dp(12), dp(4), 0)
+                  textAlignment = View.TEXT_ALIGNMENT_TEXT_START
+              }
+              body.addView(tempLabel)
+              val tempBar = seek(20, (temperature * 10).toInt()) { p ->
+                  tempLabel.text = "الإبداع (Temperature): ${fmt1(p / 10f)}"
+              }
+              body.addView(tempBar)
+              body.addView(note("قيمة منخفضة = إجابات دقيقة، قيمة عالية = إجابات أكثر إبداعاً."))
+
+              // --- المظهر ---
+              body.addView(section("المظهر"))
+              body.addView(tv("الثيم: أسود ليلي 🌙", 14f).apply {
+                  setPadding(dp(4), dp(4), dp(4), dp(8))
+                  textAlignment = View.TEXT_ALIGNMENT_TEXT_START
+              })
+              val sample = tv("هذا نص تجريبي لحجم الخط", textSizeSp.toFloat()).apply {
+                  setPadding(dp(14), dp(10), dp(14), dp(10))
+                  background = rounded(cSurface2, 12)
+                  textAlignment = View.TEXT_ALIGNMENT_TEXT_START
+              }
+              val sizeLabel = tv("حجم الخط: $textSizeSp", 14f).apply {
+                  setPadding(dp(4), dp(4), dp(4), 0)
+                  textAlignment = View.TEXT_ALIGNMENT_TEXT_START
+              }
+              body.addView(sizeLabel)
+              val sizeBar = seek(12, textSizeSp - 12) { p ->
+                  sizeLabel.text = "حجم الخط: ${p + 12}"
+                  sample.textSize = (p + 12).toFloat()
+              }
+              body.addView(sizeBar)
+              body.addView(sample)
+
+              // --- البيانات ---
+              body.addView(section("البيانات"))
+              body.addView(note("عدد المحادثات المحفوظة: ${chats.size}"))
+              body.addView(actionButton("🗑 حذف كل المحادثات", Color.parseColor("#3A1515")) {
+                  confirm("حذف كل المحادثات؟", "لا يمكن التراجع عن هذا الإجراء.") {
+                      for (c in chats.toList()) deleteChat(c)
+                      toast("تم الحذف")
+                  }
+              })
+
+              // --- حول ---
+              body.addView(section("حول"))
+              body.addView(note("AI Box 1.0 — مدعوم بـ Google Gemini"))
+
+              settingsSaver = {
+                  apiKey = keyField.text.toString()
+                  modelName = modelField.text.toString()
+                  instructions = instrField.text.toString().trim()
+                  temperature = tempBar.progress / 10f
+                  textSizeSp = sizeBar.progress + 12
+              }
+
+              setScreen(root)
+          }
+      }
+          EOT
+      - run: gradle assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AIBox-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
