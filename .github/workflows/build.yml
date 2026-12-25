@@ -963,8 +963,7 @@ jobs:
                   pending.clear()
                   refreshPreview()
                   if (chat.msgs.isEmpty()) {
-                      chat.title = if (typed.isNotEmpty()) typed.replace("
-", " ").take(40) else "محادثة بالصور"
+                      chat.title = if (typed.isNotEmpty()) typed.replace("\n", " ").take(40) else "محادثة بالصور"
                   }
                   chat.msgs.add(Msg("user", typed, names))
                   chat.updated = System.currentTimeMillis()
@@ -984,8 +983,7 @@ jobs:
                   val qLower = typed.lowercase(Locale.ROOT)
                   if (qLower.contains("ما الذي تتذكره") || qLower.contains("ذاكرتك")) {
                       val reply = if (memory.isEmpty()) "لا توجد حقائق محفوظة في ذاكرتي بعد."
-                      else memory.take(15).joinToString("
-") { "• ${it.key}: ${it.value} (${it.source})" }
+                      else memory.take(15).joinToString("\n") { "• ${it.key}: ${it.value} (${it.source})" }
                       chat.msgs.add(Msg("model", reply))
                       chat.updated = System.currentTimeMillis()
                       saveChats()
@@ -1211,8 +1209,7 @@ jobs:
 ") }
                               }.trim()
                           } else if (localMatches.isNotEmpty()) {
-                              localMatches.joinToString("
-") { "• ${it.key}: ${it.value}" }
+                              localMatches.joinToString("\n") { "• ${it.key}: ${it.value}" }
                           } else {
                               "لم أجد نتيجة مباشرة في الذاكرة المحلية أو البحث السريع، ويمكنك ربط مزود Groq أو نقطة نهاية محلية من الإعدادات لتوليد حوار أعمق."
                           }
@@ -1443,7 +1440,7 @@ jobs:
                       addView(body)
                   })
 
-                  body.addView(section("محرك مستقل (بدون Gemini)"))
+                  body.addView(section("محرك مستقل (مستقل)"))
                   val localField = field("رابط نموذج محلي / OpenAI-compatible (اختياري)", localEndpoint)
                   body.addView(localField)
                   val localModelField = field("اسم الموديل المحلي", localModel)
