@@ -714,7 +714,8 @@ jobs:
                   var inCode = false
                   for ((idx, raw) in lines.withIndex()) {
                       var line = raw
-                      if (line.trimStart().startsWith("\x60\x60\x60")) {
+                      val fence = "`".repeat(3)
+                      if (line.trimStart().startsWith(fence)) {
                           inCode = !inCode
                           continue
                       }
