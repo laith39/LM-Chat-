@@ -15,7 +15,7 @@ jobs:
       - name: Generate project
         run: |
           PKG=app/src/main/java/com/laith/aibox
-          mkdir -p $PKG app/src/main/assets app/src/main/res/mipmap-xxxhdpi
+          mkdir -p $PKG app/src/main/assets app/src/main/res/mipmap-xxxhdpi app/src/main/res/drawable
           FONT="$(ls -1 *.ttf 2>/dev/null | head -n 1 || true)"
           ICON="$(ls -1 *.png 2>/dev/null | head -n 1 || true)"
           if [ -z "$ICON" ]; then echo "ERROR: upload the logo png to the repo root"; exit 1; fi
@@ -54,7 +54,7 @@ jobs:
                   minSdk = 24
                   targetSdk = 34
                   versionCode = 1
-                  versionName = "1.0"
+                  versionName = "1.1"
               }
               compileOptions {
                   sourceCompatibility = JavaVersion.VERSION_17
@@ -91,6 +91,166 @@ jobs:
               </application>
           </manifest>
           EOT
+
+          cat > app/src/main/res/drawable/ic_menu.xml <<'EOT'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="24dp" android:height="24dp"
+              android:viewportWidth="24" android:viewportHeight="24">
+              <path android:fillColor="#00000000" android:strokeColor="#EDEDED" android:strokeWidth="1.9"
+                  android:strokeLineCap="round" android:pathData="M4,7H20M4,12H15M4,17H20"/>
+          </vector>
+          EOT
+          cat > app/src/main/res/drawable/ic_plus.xml <<'EOT'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="24dp" android:height="24dp"
+              android:viewportWidth="24" android:viewportHeight="24">
+              <path android:fillColor="#00000000" android:strokeColor="#EDEDED" android:strokeWidth="2.0"
+                  android:strokeLineCap="round" android:pathData="M12,5V19M5,12H19"/>
+          </vector>
+          EOT
+          cat > app/src/main/res/drawable/ic_arrow_up.xml <<'EOT'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="24dp" android:height="24dp"
+              android:viewportWidth="24" android:viewportHeight="24">
+              <path android:fillColor="#00000000" android:strokeColor="#FFFFFF" android:strokeWidth="2.2"
+                  android:strokeLineCap="round" android:strokeLineJoin="round"
+                  android:pathData="M12,19V5M6,11L12,5L18,11"/>
+          </vector>
+          EOT
+          cat > app/src/main/res/drawable/ic_stop.xml <<'EOT'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="24dp" android:height="24dp"
+              android:viewportWidth="24" android:viewportHeight="24">
+              <path android:fillColor="#FFFFFF" android:pathData="M7.5,7.5h9v9h-9z"/>
+          </vector>
+          EOT
+          cat > app/src/main/res/drawable/ic_mic.xml <<'EOT'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="24dp" android:height="24dp"
+              android:viewportWidth="24" android:viewportHeight="24">
+              <path android:fillColor="#00000000" android:strokeColor="#CFCFCF" android:strokeWidth="1.8"
+                  android:strokeLineCap="round" android:strokeLineJoin="round"
+                  android:pathData="M12,3a3,3 0 0,1 3,3v6a3,3 0 0,1 -6,0V6a3,3 0 0,1 3,-3zM5,11a7,7 0 0,0 14,0M12,18v3"/>
+          </vector>
+          EOT
+          cat > app/src/main/res/drawable/ic_settings.xml <<'EOT'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="24dp" android:height="24dp"
+              android:viewportWidth="24" android:viewportHeight="24">
+              <path android:fillColor="#00000000" android:strokeColor="#EDEDED" android:strokeWidth="1.75"
+                  android:strokeLineCap="round" android:strokeLineJoin="round"
+                  android:pathData="M12,15a3,3 0 1,0 0,-6 3,3 0 0,0 0,6zM19.4,15a1.65,1.65 0 0,0 .33,1.82l.06.06a2,2 0 1,1 -2.83,2.83l-.06-.06a1.65,1.65 0 0,0 -1.82-.33 1.65,1.65 0 0,0 -1,1.51V21a2,2 0 1,1 -4,0v-.09a1.65,1.65 0 0,0 -1,-1.51 1.65,1.65 0 0,0 -1.82.33l-.06.06a2,2 0 1,1 -2.83,-2.83l.06-.06a1.65,1.65 0 0,0 .33,-1.82 1.65,1.65 0 0,0 -1.51,-1H3a2,2 0 1,1 0,-4h.09a1.65,1.65 0 0,0 1.51,-1 1.65,1.65 0 0,0 -.33,-1.82l-.06-.06a2,2 0 1,1 2.83,-2.83l.06.06a1.65,1.65 0 0,0 1.82.33H9a1.65,1.65 0 0,0 1,-1.51V3a2,2 0 1,1 4,0v.09a1.65,1.65 0 0,0 1,1.51 1.65,1.65 0 0,0 1.82-.33l.06-.06a2,2 0 1,1 2.83,2.83l-.06.06a1.65,1.65 0 0,0 -.33,1.82V9c.26.6.77,1.02 1.51,1H21a2,2 0 1,1 0,4h-.09a1.65,1.65 0 0,0 -1.51,1z"/>
+          </vector>
+          EOT
+          cat > app/src/main/res/drawable/ic_back.xml <<'EOT'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="24dp" android:height="24dp"
+              android:viewportWidth="24" android:viewportHeight="24"
+              android:autoMirrored="true">
+              <path android:fillColor="#00000000" android:strokeColor="#EDEDED" android:strokeWidth="2.0"
+                  android:strokeLineCap="round" android:strokeLineJoin="round"
+                  android:pathData="M19,12H5M11,18L5,12L11,6"/>
+          </vector>
+          EOT
+          cat > app/src/main/res/drawable/ic_copy.xml <<'EOT'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="24dp" android:height="24dp"
+              android:viewportWidth="24" android:viewportHeight="24">
+              <path android:fillColor="#00000000" android:strokeColor="#9A9A9A" android:strokeWidth="1.7"
+                  android:strokeLineCap="round" android:strokeLineJoin="round"
+                  android:pathData="M9,9h9a2,2 0 0,1 2,2v9a2,2 0 0,1 -2,2H9a2,2 0 0,1 -2,-2v-9a2,2 0 0,1 2,-2zM5,15H4a2,2 0 0,1 -2,-2V4a2,2 0 0,1 2,-2h9a2,2 0 0,1 2,2v1"/>
+          </vector>
+          EOT
+          cat > app/src/main/res/drawable/ic_volume.xml <<'EOT'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="24dp" android:height="24dp"
+              android:viewportWidth="24" android:viewportHeight="24">
+              <path android:fillColor="#00000000" android:strokeColor="#9A9A9A" android:strokeWidth="1.7"
+                  android:strokeLineCap="round" android:strokeLineJoin="round"
+                  android:pathData="M11,5L6,9H2v6h4l5,4V5zM15.5,8.5a5,5 0 0,1 0,7M18.5,5.5a9,9 0 0,1 0,13"/>
+          </vector>
+          EOT
+          cat > app/src/main/res/drawable/ic_share.xml <<'EOT'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="24dp" android:height="24dp"
+              android:viewportWidth="24" android:viewportHeight="24">
+              <path android:fillColor="#00000000" android:strokeColor="#9A9A9A" android:strokeWidth="1.7"
+                  android:strokeLineCap="round" android:strokeLineJoin="round"
+                  android:pathData="M4,12v7a2,2 0 0,0 2,2h12a2,2 0 0,0 2,-2v-7M16,6l-4,-4 -4,4M12,2v13"/>
+          </vector>
+          EOT
+          cat > app/src/main/res/drawable/ic_refresh.xml <<'EOT'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="24dp" android:height="24dp"
+              android:viewportWidth="24" android:viewportHeight="24">
+              <path android:fillColor="#00000000" android:strokeColor="#9A9A9A" android:strokeWidth="1.7"
+                  android:strokeLineCap="round" android:strokeLineJoin="round"
+                  android:pathData="M21,12a9,9 0 1,1 -2.64,-6.36L21,8M21,3v5h-5"/>
+          </vector>
+          EOT
+          cat > app/src/main/res/drawable/ic_search.xml <<'EOT'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="24dp" android:height="24dp"
+              android:viewportWidth="24" android:viewportHeight="24">
+              <path android:fillColor="#00000000" android:strokeColor="#8E8E8E" android:strokeWidth="1.8"
+                  android:strokeLineCap="round" android:strokeLineJoin="round"
+                  android:pathData="M11,19a8,8 0 1,0 0,-16 8,8 0 0,0 0,16zM21,21l-4.35,-4.35"/>
+          </vector>
+          EOT
+          cat > app/src/main/res/drawable/ic_edit.xml <<'EOT'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="24dp" android:height="24dp"
+              android:viewportWidth="24" android:viewportHeight="24">
+              <path android:fillColor="#00000000" android:strokeColor="#9A9A9A" android:strokeWidth="1.7"
+                  android:strokeLineCap="round" android:strokeLineJoin="round"
+                  android:pathData="M12,20h9M16.5,3.5a2.12,2.12 0 0,1 3,3L7,19l-4,1 1,-4L16.5,3.5z"/>
+          </vector>
+          EOT
+          cat > app/src/main/res/drawable/ic_trash.xml <<'EOT'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="24dp" android:height="24dp"
+              android:viewportWidth="24" android:viewportHeight="24">
+              <path android:fillColor="#00000000" android:strokeColor="#9A9A9A" android:strokeWidth="1.7"
+                  android:strokeLineCap="round" android:strokeLineJoin="round"
+                  android:pathData="M3,6h18M8,6V4a1,1 0 0,1 1,-1h6a1,1 0 0,1 1,1v2M19,6l-1,14a2,2 0 0,1 -2,2H8a2,2 0 0,1 -2,-2L5,6"/>
+          </vector>
+          EOT
+          cat > app/src/main/res/drawable/ic_globe.xml <<'EOT'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="24dp" android:height="24dp"
+              android:viewportWidth="24" android:viewportHeight="24">
+              <path android:fillColor="#00000000" android:strokeColor="#9A9A9A" android:strokeWidth="1.7"
+                  android:strokeLineCap="round" android:strokeLineJoin="round"
+                  android:pathData="M12,2a10,10 0 1,0 0,20 10,10 0 0,0 0,-20zM2,12h20M12,2a15.3,15.3 0 0,1 4,10 15.3,15.3 0 0,1 -4,10 15.3,15.3 0 0,1 -4,-10 15.3,15.3 0 0,1 4,-10z"/>
+          </vector>
+          EOT
+          cat > app/src/main/res/drawable/ic_image_gen.xml <<'EOT'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="24dp" android:height="24dp"
+              android:viewportWidth="24" android:viewportHeight="24">
+              <path android:fillColor="#00000000" android:strokeColor="#9A9A9A" android:strokeWidth="1.7"
+                  android:strokeLineCap="round" android:strokeLineJoin="round"
+                  android:pathData="M5,3h14a2,2 0 0,1 2,2v14a2,2 0 0,1 -2,2H5a2,2 0 0,1 -2,-2V5a2,2 0 0,1 2,-2zM8.5,10a1.5,1.5 0 1,0 0,-3 1.5,1.5 0 0,0 0,3zM21,15l-5,-5L5,21"/>
+          </vector>
+          EOT
+          cat > app/src/main/res/drawable/ic_close.xml <<'EOT'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="24dp" android:height="24dp"
+              android:viewportWidth="24" android:viewportHeight="24">
+              <path android:fillColor="#00000000" android:strokeColor="#FFFFFF" android:strokeWidth="2.2"
+                  android:strokeLineCap="round" android:pathData="M18,6L6,18M6,6l12,12"/>
+          </vector>
+          EOT
+          cat > app/src/main/res/drawable/ic_eye.xml <<'EOT'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="24dp" android:height="24dp"
+              android:viewportWidth="24" android:viewportHeight="24">
+              <path android:fillColor="#00000000" android:strokeColor="#9A9A9A" android:strokeWidth="1.7"
+                  android:strokeLineCap="round" android:strokeLineJoin="round"
+                  android:pathData="M1,12s4,-8 11,-8 11,8 11,8 -4,8 -11,8 -11,-8 -11,-8zM12,15a3,3 0 1,0 0,-6 3,3 0 0,0 0,6z"/>
+          </vector>
+          EOT
+
           cat > $PKG/MainActivity.kt <<'EOT'
           package com.laith.aibox
 
@@ -149,7 +309,7 @@ jobs:
           class MainActivity : Activity() {
               private val scope = CoroutineScope(Dispatchers.Main + Job())
               private val prefs by lazy { getSharedPreferences("aibox", MODE_PRIVATE) }
-              private lateinit var font: Typeface
+              private lateinit var titleFont: Typeface
               private lateinit var content: FrameLayout
 
               private val MATCH = ViewGroup.LayoutParams.MATCH_PARENT
@@ -158,8 +318,8 @@ jobs:
               private val REQ_VOICE = 102
 
               private val cBg = Color.BLACK
-              private val cSurface = Color.parseColor("#141414")
-              private val cSurface2 = Color.parseColor("#1F1F1F")
+              private val cSurface = Color.parseColor("#121212")
+              private val cSurface2 = Color.parseColor("#1E1E1E")
               private val cAccent = Color.parseColor("#4D8DFF")
               private val cText = Color.parseColor("#EDEDED")
               private val cMuted = Color.parseColor("#8E8E8E")
@@ -182,17 +342,21 @@ jobs:
               private var inputField: EditText? = null
               private var previewScroll: HorizontalScrollView? = null
               private var previewRow: LinearLayout? = null
-              private var sendBtn: TextView? = null
+              private var sendBtn: ImageView? = null
+              private var webBtn: LinearLayout? = null
+              private var imgGenBtn: LinearLayout? = null
               private var titleView: TextView? = null
               private var tts: TextToSpeech? = null
 
-              // ---------- الإعدادات المحفوظة ----------
               private var apiKey: String
                   get() = prefs.getString("api_key", "") ?: ""
                   set(v) { prefs.edit().putString("api_key", v.trim()).apply() }
               private var modelName: String
-                  get() = prefs.getString("model", "gemini-3.5-flash") ?: "gemini-3.5-flash"
-                  set(v) { prefs.edit().putString("model", v.trim().ifEmpty { "gemini-3.5-flash" }).apply() }
+                  get() = prefs.getString("model", "gemini-2.5-flash") ?: "gemini-2.5-flash"
+                  set(v) { prefs.edit().putString("model", v.trim().ifEmpty { "gemini-2.5-flash" }).apply() }
+              private var imageModelName: String
+                  get() = prefs.getString("img_model", "gemini-2.5-flash-image-preview") ?: "gemini-2.5-flash-image-preview"
+                  set(v) { prefs.edit().putString("img_model", v.trim().ifEmpty { "gemini-2.5-flash-image-preview" }).apply() }
               private var instructions: String
                   get() = prefs.getString("instructions", "") ?: ""
                   set(v) { prefs.edit().putString("instructions", v).apply() }
@@ -202,12 +366,18 @@ jobs:
               private var textSizeSp: Int
                   get() = prefs.getInt("text_size", 16)
                   set(v) { prefs.edit().putInt("text_size", v).apply() }
+              private var webSearchEnabled: Boolean
+                  get() = prefs.getBoolean("web_search", false)
+                  set(v) { prefs.edit().putBoolean("web_search", v).apply() }
+              private var imageModeEnabled: Boolean
+                  get() = prefs.getBoolean("img_mode", false)
+                  set(v) { prefs.edit().putBoolean("img_mode", v).apply() }
 
               override fun onCreate(savedInstanceState: Bundle?) {
                   super.onCreate(savedInstanceState)
                   window.statusBarColor = Color.BLACK
                   window.navigationBarColor = Color.BLACK
-                  font = try { Typeface.createFromAsset(assets, "font.ttf") } catch (e: Exception) { Typeface.DEFAULT }
+                  titleFont = try { Typeface.createFromAsset(assets, "font.ttf") } catch (e: Exception) { Typeface.DEFAULT_BOLD }
                   content = FrameLayout(this).apply { setBackgroundColor(cBg) }
                   setContentView(content)
                   tts = TextToSpeech(this) { }
@@ -235,7 +405,6 @@ jobs:
                   }
               }
 
-              // ---------- التخزين ----------
               private val chatsFile get() = File(filesDir, "chats.json")
               private val imgDir: File get() = File(filesDir, "imgs").apply { mkdirs() }
 
@@ -299,29 +468,32 @@ jobs:
                   saveChats()
               }
 
-              // ---------- أدوات الواجهة ----------
               private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
 
               private fun toast(s: String) = Toast.makeText(this, s, Toast.LENGTH_SHORT).show()
 
-              private fun rounded(color: Int, radiusDp: Int): GradientDrawable =
+              private fun rounded(color: Int, radiusDp: Int, strokeColor: Int = 0, strokeDp: Int = 0): GradientDrawable =
                   GradientDrawable().apply {
                       setColor(color)
                       cornerRadius = dp(radiusDp).toFloat()
+                      if (strokeDp > 0) setStroke(dp(strokeDp), strokeColor)
                   }
 
-              private fun tv(text: String, sizeSp: Float, color: Int = cText, bold: Boolean = false): TextView =
+              private fun tv(text: String, sizeSp: Float, color: Int = cText, bold: Boolean = false, useTitleFont: Boolean = false): TextView =
                   TextView(this).apply {
                       this.text = text
                       textSize = sizeSp
                       setTextColor(color)
-                      setTypeface(font, if (bold) Typeface.BOLD else Typeface.NORMAL)
+                      typeface = if (useTitleFont) titleFont else Typeface.create(Typeface.DEFAULT, if (bold) Typeface.BOLD else Typeface.NORMAL)
                   }
 
-              private fun iconBtn(symbol: String, size: Float = 20f, onClick: () -> Unit): TextView =
-                  tv(symbol, size).apply {
-                      gravity = Gravity.CENTER
-                      setPadding(dp(12), dp(8), dp(12), dp(8))
+              private fun iconBtn(resId: Int, sizeDp: Int = 22, padDp: Int = 10, tint: Int? = null, onClick: () -> Unit): ImageView =
+                  ImageView(this).apply {
+                      setImageResource(resId)
+                      scaleType = ImageView.ScaleType.FIT_CENTER
+                      setPadding(dp(padDp), dp(padDp), dp(padDp), dp(padDp))
+                      if (tint != null) imageTintList = ColorStateList.valueOf(tint)
+                      layoutParams = LinearLayout.LayoutParams(dp(sizeDp + padDp * 2), dp(sizeDp + padDp * 2))
                       setOnClickListener { onClick() }
                   }
 
@@ -330,19 +502,8 @@ jobs:
                   layoutParams = LinearLayout.LayoutParams(MATCH, dp(1))
               }
 
-              private fun backSymbol(): String =
-                  if (resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL) "→" else "←"
-
-              private fun applyFont(v: View) {
-                  if (v is TextView) v.setTypeface(font, v.typeface?.style ?: Typeface.NORMAL)
-                  if (v is ViewGroup) {
-                      for (i in 0 until v.childCount) applyFont(v.getChildAt(i))
-                  }
-              }
-
               private fun setScreen(v: View) {
                   hideKeyboard()
-                  applyFont(v)
                   content.removeAllViews()
                   content.addView(v, FrameLayout.LayoutParams(MATCH, MATCH))
               }
@@ -372,16 +533,14 @@ jobs:
               }
 
               private fun confirm(title: String, msg: String, onYes: () -> Unit) {
-                  val d = AlertDialog.Builder(this, AlertDialog.THEME_DEVICE_DEFAULT_DARK)
+                  AlertDialog.Builder(this, AlertDialog.THEME_DEVICE_DEFAULT_DARK)
                       .setTitle(title)
                       .setMessage(msg)
                       .setPositiveButton("نعم") { _, _ -> onYes() }
                       .setNegativeButton("إلغاء", null)
                       .show()
-                  d.window?.decorView?.let { applyFont(it) }
               }
 
-              // ---------- شاشة المحادثة ----------
               private fun showChat() {
                   screen = "chat"
                   settingsSaver = null
@@ -393,19 +552,17 @@ jobs:
                   val bar = LinearLayout(this).apply {
                       orientation = LinearLayout.HORIZONTAL
                       gravity = Gravity.CENTER_VERTICAL
-                      setPadding(dp(4), dp(6), dp(4), dp(6))
+                      setPadding(dp(6), dp(6), dp(12), dp(6))
                   }
-                  bar.addView(iconBtn("☰") { showHistory() })
-                  val title = tv(current?.title?.ifBlank { "AI Box" } ?: "AI Box", 17f, cText, true).apply {
+                  bar.addView(iconBtn(R.drawable.ic_menu, 22, 10) { showHistory() })
+                  val title = tv(current?.title?.ifBlank { "AI Box" } ?: "AI Box", 18f, cText, bold = false, useTitleFont = true).apply {
                       maxLines = 1
                       ellipsize = TextUtils.TruncateAt.END
-                      setPadding(dp(4), 0, dp(4), 0)
+                      setPadding(dp(6), 0, dp(6), 0)
                       layoutParams = LinearLayout.LayoutParams(0, WRAP, 1f)
                   }
                   titleView = title
                   bar.addView(title)
-                  bar.addView(iconBtn("➕") { newChat() })
-                  bar.addView(iconBtn("⚙️") { showSettings() })
                   root.addView(bar)
                   root.addView(divider())
 
@@ -433,21 +590,63 @@ jobs:
                   previewScroll = pScroll
                   root.addView(pScroll)
 
+                  val modeRow = LinearLayout(this).apply {
+                      orientation = LinearLayout.HORIZONTAL
+                      gravity = Gravity.CENTER_VERTICAL
+                      setPadding(dp(12), dp(4), dp(12), dp(2))
+                  }
+                  val wBtn = LinearLayout(this).apply {
+                      orientation = LinearLayout.HORIZONTAL
+                      gravity = Gravity.CENTER_VERTICAL
+                      setPadding(dp(12), dp(6), dp(12), dp(6))
+                      layoutParams = LinearLayout.LayoutParams(WRAP, WRAP).apply { setMargins(0, 0, dp(8), 0) }
+                      addView(ImageView(this@MainActivity).apply {
+                          setImageResource(R.drawable.ic_globe)
+                          layoutParams = LinearLayout.LayoutParams(dp(16), dp(16))
+                      })
+                      addView(tv("بحث الويب", 12.5f, cText).apply { setPadding(dp(6), 0, 0, 0) })
+                      setOnClickListener {
+                          webSearchEnabled = !webSearchEnabled
+                          if (webSearchEnabled) imageModeEnabled = false
+                          updateModeButtons()
+                      }
+                  }
+                  val iBtn = LinearLayout(this).apply {
+                      orientation = LinearLayout.HORIZONTAL
+                      gravity = Gravity.CENTER_VERTICAL
+                      setPadding(dp(12), dp(6), dp(12), dp(6))
+                      addView(ImageView(this@MainActivity).apply {
+                          setImageResource(R.drawable.ic_image_gen)
+                          layoutParams = LinearLayout.LayoutParams(dp(16), dp(16))
+                      })
+                      addView(tv("إنشاء صورة", 12.5f, cText).apply { setPadding(dp(6), 0, 0, 0) })
+                      setOnClickListener {
+                          imageModeEnabled = !imageModeEnabled
+                          if (imageModeEnabled) webSearchEnabled = false
+                          updateModeButtons()
+                      }
+                  }
+                  webBtn = wBtn
+                  imgGenBtn = iBtn
+                  modeRow.addView(wBtn)
+                  modeRow.addView(iBtn)
+                  root.addView(modeRow)
+
                   val inputWrap = LinearLayout(this).apply {
                       orientation = LinearLayout.HORIZONTAL
                       gravity = Gravity.CENTER_VERTICAL
-                      setPadding(dp(8), dp(4), dp(8), dp(4))
-                      background = rounded(cSurface2, 26)
+                      setPadding(dp(6), dp(4), dp(6), dp(4))
+                      background = rounded(cSurface2, 26, Color.parseColor("#2E2E2E"), 1)
                       layoutParams = LinearLayout.LayoutParams(MATCH, WRAP).apply {
-                          setMargins(dp(10), dp(6), dp(10), dp(10))
+                          setMargins(dp(10), dp(4), dp(10), dp(10))
                       }
                   }
-                  inputWrap.addView(iconBtn("📎") { pickImages() })
+                  inputWrap.addView(iconBtn(R.drawable.ic_plus, 20, 10) { pickImages() })
                   val input = EditText(this).apply {
                       hint = "اسأل AI Box..."
                       setTextColor(cText)
                       setHintTextColor(cMuted)
-                      textSize = 16f
+                      textSize = 15.5f
                       background = null
                       setPadding(dp(6), dp(10), dp(6), dp(10))
                       maxLines = 6
@@ -456,11 +655,13 @@ jobs:
                   }
                   inputField = input
                   inputWrap.addView(input)
-                  inputWrap.addView(iconBtn("🎤") { startVoice() })
-                  val send = tv("↑", 22f, Color.WHITE, true).apply {
-                      gravity = Gravity.CENTER
+                  inputWrap.addView(iconBtn(R.drawable.ic_mic, 20, 10) { startVoice() })
+                  val send = ImageView(this).apply {
+                      setImageResource(R.drawable.ic_arrow_up)
+                      scaleType = ImageView.ScaleType.FIT_CENTER
+                      setPadding(dp(11), dp(11), dp(11), dp(11))
                       background = rounded(cAccent, 22)
-                      layoutParams = LinearLayout.LayoutParams(dp(44), dp(44)).apply { setMargins(dp(4), 0, dp(2), 0) }
+                      layoutParams = LinearLayout.LayoutParams(dp(42), dp(42)).apply { setMargins(dp(2), 0, dp(2), 0) }
                       setOnClickListener { if (busy) stopGeneration() else onSendClicked() }
                   }
                   sendBtn = send
@@ -470,11 +671,26 @@ jobs:
                   setScreen(root)
                   renderAll()
                   refreshPreview()
+                  updateModeButtons()
                   updateSendButton()
               }
 
+              private fun updateModeButtons() {
+                  webBtn?.apply {
+                      background = if (webSearchEnabled) rounded(Color.parseColor("#1D3461"), 16, cAccent, 1) else rounded(cSurface, 16, Color.parseColor("#2A2A2A"), 1)
+                  }
+                  imgGenBtn?.apply {
+                      background = if (imageModeEnabled) rounded(Color.parseColor("#1D3461"), 16, cAccent, 1) else rounded(cSurface, 16, Color.parseColor("#2A2A2A"), 1)
+                  }
+                  inputField?.hint = when {
+                      imageModeEnabled -> "اوصف الصورة التي تريد إنشاءها..."
+                      webSearchEnabled -> "ابحث في الإنترنت واسأل..."
+                      else -> "اسأل AI Box..."
+                  }
+              }
+
               private fun updateSendButton() {
-                  sendBtn?.text = if (busy) "■" else "↑"
+                  sendBtn?.setImageResource(if (busy) R.drawable.ic_stop else R.drawable.ic_arrow_up)
               }
 
               private fun newChat() {
@@ -510,13 +726,13 @@ jobs:
                   val box = LinearLayout(this).apply {
                       orientation = LinearLayout.VERTICAL
                       gravity = Gravity.CENTER_HORIZONTAL
-                      setPadding(0, dp(40), 0, dp(10))
+                      setPadding(0, dp(42), 0, dp(10))
                   }
                   box.addView(ImageView(this).apply {
                       setImageResource(R.mipmap.ic_launcher)
-                      layoutParams = LinearLayout.LayoutParams(dp(84), dp(84))
+                      layoutParams = LinearLayout.LayoutParams(dp(80), dp(80))
                   })
-                  box.addView(tv("AI Box", 28f, cText, true).apply { setPadding(0, dp(12), 0, 0) })
+                  box.addView(tv("AI Box", 30f, cText, bold = false, useTitleFont = true).apply { setPadding(0, dp(14), 0, 0) })
                   box.addView(tv("كيف يمكنني مساعدتك اليوم؟", 15f, cMuted).apply { setPadding(0, dp(4), 0, dp(24)) })
                   val suggestions = listOf(
                       "اشرح لي فكرة معقدة بأسلوب بسيط",
@@ -525,9 +741,9 @@ jobs:
                       "لخّص لي هذا النص: "
                   )
                   for (s in suggestions) {
-                      val chip = tv(s, 14.5f).apply {
+                      val chip = tv(s, 14f, cText).apply {
                           setPadding(dp(16), dp(12), dp(16), dp(12))
-                          background = rounded(cSurface2, 16)
+                          background = rounded(cSurface, 16, Color.parseColor("#242424"), 1)
                           layoutParams = LinearLayout.LayoutParams(MATCH, WRAP).apply { setMargins(dp(6), dp(4), dp(6), dp(4)) }
                           setOnClickListener {
                               inputField?.setText(s)
@@ -559,7 +775,7 @@ jobs:
                           row.addView(ImageView(this).apply {
                               setImageBitmap(bmp)
                               scaleType = ImageView.ScaleType.CENTER_CROP
-                              layoutParams = LinearLayout.LayoutParams(dp(110), dp(110)).apply { setMargins(dp(3), 0, dp(3), 0) }
+                              layoutParams = LinearLayout.LayoutParams(dp(116), dp(116)).apply { setMargins(dp(3), 0, dp(3), 0) }
                               setOnClickListener { openImage(f) }
                           })
                       }
@@ -583,22 +799,40 @@ jobs:
                       orientation = LinearLayout.VERTICAL
                       setPadding(0, dp(8), 0, dp(8))
                   }
-                  val t = tv("", textSizeSp.toFloat()).apply {
-                      this.text = renderMarkdown(m.text)
-                      setTextIsSelectable(true)
-                      textAlignment = View.TEXT_ALIGNMENT_TEXT_START
-                      setLineSpacing(0f, 1.15f)
-                      layoutParams = LinearLayout.LayoutParams(MATCH, WRAP)
+                  if (m.images.isNotEmpty()) {
+                      for (f in m.images) {
+                          val bmp = loadThumb(f) ?: continue
+                          box.addView(ImageView(this).apply {
+                              setImageBitmap(bmp)
+                              adjustViewBounds = true
+                              scaleType = ImageView.ScaleType.FIT_START
+                              layoutParams = LinearLayout.LayoutParams(MATCH, WRAP).apply {
+                                  bottomMargin = dp(8)
+                              }
+                              setOnClickListener { openImage(f) }
+                          })
+                      }
                   }
-                  box.addView(t)
+                  if (m.text.isNotBlank()) {
+                      val t = tv("", textSizeSp.toFloat()).apply {
+                          this.text = renderMarkdown(m.text)
+                          setTextIsSelectable(true)
+                          textAlignment = View.TEXT_ALIGNMENT_TEXT_START
+                          setLineSpacing(0f, 1.15f)
+                          layoutParams = LinearLayout.LayoutParams(MATCH, WRAP)
+                      }
+                      box.addView(t)
+                  }
                   val row = LinearLayout(this).apply {
                       orientation = LinearLayout.HORIZONTAL
                       setPadding(0, dp(2), 0, 0)
                   }
-                  row.addView(iconBtn("📋", 16f) { copyText(m.text) })
-                  row.addView(iconBtn("🔊", 16f) { speak(m.text) })
-                  row.addView(iconBtn("📤", 16f) { shareText(m.text) })
-                  if (isLast) row.addView(iconBtn("🔄", 16f) { regenerate() })
+                  if (m.text.isNotBlank()) {
+                      row.addView(iconBtn(R.drawable.ic_copy, 17, 9) { copyText(m.text) })
+                      row.addView(iconBtn(R.drawable.ic_volume, 17, 9) { speak(m.text) })
+                      row.addView(iconBtn(R.drawable.ic_share, 17, 9) { shareText(m.text) })
+                  }
+                  if (isLast) row.addView(iconBtn(R.drawable.ic_refresh, 17, 9) { regenerate() })
                   box.addView(row)
                   return box
               }
@@ -617,7 +851,7 @@ jobs:
                       textAlignment = View.TEXT_ALIGNMENT_TEXT_START
                       setTextIsSelectable(true)
                   })
-                  val btn = tv(if (openSettings) "فتح الإعدادات" else "🔄 إعادة المحاولة", 14f, Color.WHITE, true).apply {
+                  val btn = tv(if (openSettings) "فتح الإعدادات" else "إعادة المحاولة", 14f, Color.WHITE, true).apply {
                       gravity = Gravity.CENTER
                       background = rounded(cAccent, 12)
                       setPadding(dp(16), dp(8), dp(16), dp(8))
@@ -625,7 +859,6 @@ jobs:
                       setOnClickListener { if (openSettings) showSettings() else regenerate() }
                   }
                   box.addView(btn)
-                  applyFont(box)
                   c.addView(box)
                   scrollDown()
               }
@@ -636,10 +869,10 @@ jobs:
                   if (v != null) c.removeView(v)
               }
 
-              // ---------- Markdown بسيط ----------
               private fun renderMarkdown(src: String): CharSequence {
                   val out = SpannableStringBuilder()
-                  val lines = src.split("\n")
+                  val lines = src.split("
+")
                   var inCode = false
                   for ((idx, raw) in lines.withIndex()) {
                       var line = raw
@@ -669,7 +902,8 @@ jobs:
                               out.setSpan(RelativeSizeSpan(size), start, out.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
                           }
                       }
-                      if (idx < lines.size - 1) out.append("\n")
+                      if (idx < lines.size - 1) out.append("
+")
                   }
                   return out
               }
@@ -705,7 +939,6 @@ jobs:
                   }
               }
 
-              // ---------- أدوات الرسائل ----------
               private fun copyText(t: String) {
                   val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                   cm.setPrimaryClip(ClipData.newPlainText("AI Box", t))
@@ -727,7 +960,7 @@ jobs:
                       return
                   }
                   val clean = t.replace("*", "").replace("`", "").replace("#", "")
-                  val hasArabic = clean.any { it in '\u0600'..'\u06FF' }
+                  val hasArabic = clean.any { it in '؀'..'ۿ' }
                   val r = engine.setLanguage(if (hasArabic) Locale("ar") else Locale.ENGLISH)
                   if (r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED) {
                       toast("اللغة غير مدعومة في محرك النطق")
@@ -737,7 +970,6 @@ jobs:
                   engine.speak(if (clean.length > max) clean.substring(0, max) else clean, TextToSpeech.QUEUE_FLUSH, null, "aibox")
               }
 
-              // ---------- الصور والصوت ----------
               private fun pickImages() {
                   if (pending.size >= 4) {
                       toast("الحد الأقصى 4 صور")
@@ -858,8 +1090,9 @@ jobs:
                           scaleType = ImageView.ScaleType.CENTER_CROP
                           background = rounded(cSurface2, 10)
                       }, FrameLayout.LayoutParams(MATCH, MATCH))
-                      val x = tv("✕", 12f, Color.WHITE).apply {
-                          gravity = Gravity.CENTER
+                      val x = ImageView(this).apply {
+                          setImageResource(R.drawable.ic_close)
+                          setPadding(dp(4), dp(4), dp(4), dp(4))
                           background = rounded(Color.parseColor("#CC000000"), 11)
                           setOnClickListener {
                               pending.remove(b)
@@ -874,13 +1107,12 @@ jobs:
                   }
               }
 
-              // ---------- الإرسال والتوليد ----------
               private fun onSendClicked() {
                   if (busy) return
                   val typed = inputField?.text?.toString()?.trim() ?: ""
                   if (typed.isEmpty() && pending.isEmpty()) return
                   if (apiKey.isBlank()) {
-                      showError("لم يتم إدخال مفتاح API بعد. افتح الإعدادات وأدخل المفتاح مرة واحدة.", true)
+                      showError("لم يتم إدخال مفتاح API بعد. افتح الإعدادات من قائمة الثلاث شخطات وأدخل المفتاح.", true)
                       return
                   }
                   val chat = current ?: Chat(UUID.randomUUID().toString(), "", System.currentTimeMillis()).also {
@@ -898,7 +1130,8 @@ jobs:
                   pending.clear()
                   refreshPreview()
                   if (chat.msgs.isEmpty()) {
-                      chat.title = if (typed.isNotEmpty()) typed.replace("\n", " ").take(40) else "محادثة بالصور"
+                      chat.title = if (typed.isNotEmpty()) typed.replace("
+", " ").take(40) else "محادثة بالصور"
                   }
                   chat.msgs.add(Msg("user", typed, names))
                   chat.updated = System.currentTimeMillis()
@@ -906,7 +1139,7 @@ jobs:
                   inputField?.setText("")
                   titleView?.text = chat.title
                   renderAll()
-                  generate()
+                  if (imageModeEnabled) generateImage(typed) else generate()
               }
 
               private fun regenerate() {
@@ -918,7 +1151,7 @@ jobs:
                   if (chat.msgs.isEmpty() || chat.msgs[chat.msgs.size - 1].role != "user") return
                   saveChats()
                   renderAll()
-                  generate()
+                  if (imageModeEnabled) generateImage(chat.msgs.last().text) else generate()
               }
 
               private fun stopGeneration() {
@@ -930,11 +1163,11 @@ jobs:
                   }.start()
               }
 
-              private fun generate() {
+              private fun generateImage(prompt: String) {
                   val chat = current ?: return
                   val key = apiKey
                   if (key.isBlank()) {
-                      showError("لم يتم إدخال مفتاح API بعد. افتح الإعدادات وأدخل المفتاح مرة واحدة.", true)
+                      showError("لم يتم إدخال مفتاح API بعد.", true)
                       return
                   }
                   removeErrorViews()
@@ -942,7 +1175,103 @@ jobs:
                   stopRequested = false
                   updateSendButton()
 
-                  val live = tv("جاري التفكير...", textSizeSp.toFloat(), cMuted).apply {
+                  val live = tv("جارٍ إنشاء الصورة...", textSizeSp.toFloat(), cMuted).apply {
+                      setPadding(0, dp(8), 0, dp(8))
+                      textAlignment = View.TEXT_ALIGNMENT_TEXT_START
+                  }
+                  msgContainer?.addView(live)
+                  scrollDown()
+
+                  val imgModel = imageModelName
+
+                  genJob = scope.launch(Dispatchers.IO) {
+                      var errorText: String? = null
+                      val savedImages = mutableListOf<String>()
+                      val textOut = StringBuilder()
+                      var conn: HttpURLConnection? = null
+                      try {
+                          val body = JSONObject()
+                              .put("contents", JSONArray().put(
+                                  JSONObject().put("role", "user").put("parts", JSONArray().put(JSONObject().put("text", prompt)))
+                              ))
+                              .put("generationConfig", JSONObject().put("responseModalities", JSONArray().put("TEXT").put("IMAGE")))
+                          val url = URL("https://generativelanguage.googleapis.com/v1beta/models/$imgModel:generateContent")
+                          conn = url.openConnection() as HttpURLConnection
+                          activeConn = conn
+                          conn.requestMethod = "POST"
+                          conn.connectTimeout = 30000
+                          conn.readTimeout = 120000
+                          conn.setRequestProperty("Content-Type", "application/json")
+                          conn.setRequestProperty("x-goog-api-key", key)
+                          conn.doOutput = true
+                          conn.outputStream.use { it.write(body.toString().toByteArray(Charsets.UTF_8)) }
+
+                          val code = conn.responseCode
+                          if (code != 200) {
+                              val err = conn.errorStream?.bufferedReader()?.readText() ?: ""
+                              errorText = friendlyError(code, err)
+                          } else {
+                              val resp = JSONObject(conn.inputStream.bufferedReader().readText())
+                              val parts = resp.optJSONArray("candidates")?.optJSONObject(0)
+                                  ?.optJSONObject("content")?.optJSONArray("parts")
+                              if (parts != null) {
+                                  for (i in 0 until parts.length()) {
+                                      val p = parts.getJSONObject(i)
+                                      if (p.has("text")) {
+                                          textOut.append(p.optString("text", ""))
+                                      }
+                                      val inline = p.optJSONObject("inlineData") ?: p.optJSONObject("inline_data")
+                                      if (inline != null) {
+                                          val b64 = inline.optString("data", "")
+                                          if (b64.isNotEmpty()) {
+                                              val bytes = Base64.decode(b64, Base64.DEFAULT)
+                                              val name = UUID.randomUUID().toString() + ".png"
+                                              File(imgDir, name).writeBytes(bytes)
+                                              savedImages.add(name)
+                                          }
+                                      }
+                                  }
+                              }
+                          }
+                      } catch (e: Exception) {
+                          if (!stopRequested) errorText = "فشل إنشاء الصورة: ${e.localizedMessage ?: e.javaClass.simpleName}"
+                      } finally {
+                          try { conn?.disconnect() } catch (e: Exception) { }
+                          activeConn = null
+                      }
+                      withContext(Dispatchers.Main) {
+                          busy = false
+                          updateSendButton()
+                          if (savedImages.isNotEmpty() || textOut.isNotBlank()) {
+                              chat.msgs.add(Msg("model", textOut.toString().trim(), savedImages))
+                              chat.updated = System.currentTimeMillis()
+                              saveChats()
+                          }
+                          if (screen == "chat" && current === chat) {
+                              renderAll()
+                              if (errorText != null) showError(errorText, false)
+                              else if (savedImages.isEmpty() && textOut.isBlank() && !stopRequested) {
+                                  showError("لم يُرجع الموديل أي صورة. تأكد من اسم موديل الصور في الإعدادات.", true)
+                              }
+                          }
+                          stopRequested = false
+                      }
+                  }
+              }
+
+              private fun generate() {
+                  val chat = current ?: return
+                  val key = apiKey
+                  if (key.isBlank()) {
+                      showError("لم يتم إدخال مفتاح API بعد.", true)
+                      return
+                  }
+                  removeErrorViews()
+                  busy = true
+                  stopRequested = false
+                  updateSendButton()
+
+                  val live = tv(if (webSearchEnabled) "جارٍ البحث في الويب..." else "جاري التفكير...", textSizeSp.toFloat(), cMuted).apply {
                       setPadding(0, dp(8), 0, dp(8))
                       textAlignment = View.TEXT_ALIGNMENT_TEXT_START
                   }
@@ -952,6 +1281,7 @@ jobs:
                   val model = modelName
                   val temp = temperature
                   val sys = instructions
+                  val useSearch = webSearchEnabled
                   val snapshot = chat.msgs.toList()
 
                   genJob = scope.launch(Dispatchers.IO) {
@@ -959,12 +1289,12 @@ jobs:
                       var errorText: String? = null
                       var conn: HttpURLConnection? = null
                       try {
-                          val body = buildBody(snapshot, sys, temp)
+                          val body = buildBody(snapshot, sys, temp, useSearch)
                           val url = URL("https://generativelanguage.googleapis.com/v1beta/models/$model:streamGenerateContent?alt=sse")
                           conn = url.openConnection() as HttpURLConnection
                           activeConn = conn
                           conn.requestMethod = "POST"
-                          conn.connectTimeout = 30000
+                          conn.connectTimeout = 20000
                           conn.readTimeout = 120000
                           conn.setRequestProperty("Content-Type", "application/json")
                           conn.setRequestProperty("x-goog-api-key", key)
@@ -989,7 +1319,7 @@ jobs:
                                   if (piece.isNotEmpty()) {
                                       sb.append(piece)
                                       val now = System.currentTimeMillis()
-                                      if (now - last > 50) {
+                                      if (now - last > 30) {
                                           last = now
                                           val snap = sb.toString()
                                           withContext(Dispatchers.Main) { updateLive(live, snap) }
@@ -1036,7 +1366,7 @@ jobs:
                   stopRequested = false
               }
 
-              private fun buildBody(msgs: List<Msg>, sys: String, temp: Float): JSONObject {
+              private fun buildBody(msgs: List<Msg>, sys: String, temp: Float, useSearch: Boolean): JSONObject {
                   val withImages = msgs.indices.filter { msgs[it].role == "user" && msgs[it].images.isNotEmpty() }
                   val sendImagesFor = withImages.takeLast(2).toSet()
                   val contents = JSONArray()
@@ -1046,8 +1376,9 @@ jobs:
                           for (f in m.images) {
                               val file = File(imgDir, f)
                               if (!file.exists()) continue
+                              val mime = if (f.endsWith(".png", true)) "image/png" else "image/jpeg"
                               val b64 = Base64.encodeToString(file.readBytes(), Base64.NO_WRAP)
-                              parts.put(JSONObject().put("inline_data", JSONObject().put("mime_type", "image/jpeg").put("data", b64)))
+                              parts.put(JSONObject().put("inline_data", JSONObject().put("mime_type", mime).put("data", b64)))
                           }
                       }
                       var t = m.text
@@ -1062,7 +1393,14 @@ jobs:
                   if (sys.isNotBlank()) {
                       body.put("system_instruction", JSONObject().put("parts", JSONArray().put(JSONObject().put("text", sys))))
                   }
-                  body.put("generationConfig", JSONObject().put("temperature", temp.toDouble()))
+                  if (useSearch) {
+                      body.put("tools", JSONArray().put(JSONObject().put("google_search", JSONObject())))
+                  }
+                  val genCfg = JSONObject().put("temperature", temp.toDouble())
+                  if (modelName.contains("2.5-flash")) {
+                      genCfg.put("thinkingConfig", JSONObject().put("thinkingBudget", 0))
+                  }
+                  body.put("generationConfig", genCfg)
                   return body
               }
 
@@ -1090,10 +1428,11 @@ jobs:
                       code == 503 -> "الخادم مشغول حالياً، أعد المحاولة بعد قليل."
                       else -> ""
                   }
-                  return "خطأ ($code)\n$msg\n$hint".trim()
+                  return "خطأ ($code)
+$msg
+$hint".trim()
               }
 
-              // ---------- شاشة المحادثات المحفوظة ----------
               private fun showHistory() {
                   screen = "history"
                   settingsSaver = null
@@ -1104,36 +1443,56 @@ jobs:
                   val bar = LinearLayout(this).apply {
                       orientation = LinearLayout.HORIZONTAL
                       gravity = Gravity.CENTER_VERTICAL
-                      setPadding(dp(4), dp(6), dp(4), dp(6))
+                      setPadding(dp(6), dp(6), dp(6), dp(6))
                   }
-                  bar.addView(iconBtn(backSymbol()) { showChat() })
-                  bar.addView(tv("المحادثات", 18f, cText, true).apply {
-                      setPadding(dp(4), 0, dp(4), 0)
+                  bar.addView(iconBtn(R.drawable.ic_back, 22, 10) { showChat() })
+                  bar.addView(tv("المحادثات", 19f, cText, bold = false, useTitleFont = true).apply {
+                      setPadding(dp(6), 0, dp(6), 0)
                       layoutParams = LinearLayout.LayoutParams(0, WRAP, 1f)
                   })
-                  bar.addView(iconBtn("⚙️") { showSettings() })
+                  bar.addView(iconBtn(R.drawable.ic_settings, 21, 10) { showSettings() })
                   root.addView(bar)
                   root.addView(divider())
 
-                  root.addView(tv("＋  محادثة جديدة", 15f, Color.WHITE, true).apply {
+                  val newBtn = LinearLayout(this).apply {
+                      orientation = LinearLayout.HORIZONTAL
                       gravity = Gravity.CENTER
                       background = rounded(cAccent, 14)
                       setPadding(dp(16), dp(12), dp(16), dp(12))
                       layoutParams = LinearLayout.LayoutParams(MATCH, WRAP).apply { setMargins(dp(12), dp(12), dp(12), dp(6)) }
+                      addView(ImageView(this@MainActivity).apply {
+                          setImageResource(R.drawable.ic_plus)
+                          imageTintList = ColorStateList.valueOf(Color.WHITE)
+                          layoutParams = LinearLayout.LayoutParams(dp(18), dp(18))
+                      })
+                      addView(tv("محادثة جديدة", 15f, Color.WHITE, bold = true).apply { setPadding(dp(8), 0, 0, 0) })
                       setOnClickListener { newChat() }
-                  })
+                  }
+                  root.addView(newBtn)
 
+                  val searchWrap = LinearLayout(this).apply {
+                      orientation = LinearLayout.HORIZONTAL
+                      gravity = Gravity.CENTER_VERTICAL
+                      background = rounded(cSurface2, 14)
+                      setPadding(dp(12), dp(2), dp(12), dp(2))
+                      layoutParams = LinearLayout.LayoutParams(MATCH, WRAP).apply { setMargins(dp(12), dp(6), dp(12), dp(6)) }
+                  }
+                  searchWrap.addView(ImageView(this).apply {
+                      setImageResource(R.drawable.ic_search)
+                      layoutParams = LinearLayout.LayoutParams(dp(18), dp(18))
+                  })
                   val search = EditText(this).apply {
-                      hint = "🔍 ابحث في المحادثات"
+                      hint = "ابحث في المحادثات"
                       setTextColor(cText)
                       setHintTextColor(cMuted)
                       textSize = 14.5f
                       setSingleLine(true)
-                      background = rounded(cSurface2, 14)
-                      setPadding(dp(14), dp(10), dp(14), dp(10))
-                      layoutParams = LinearLayout.LayoutParams(MATCH, WRAP).apply { setMargins(dp(12), dp(6), dp(12), dp(6)) }
+                      background = null
+                      setPadding(dp(10), dp(10), dp(6), dp(10))
+                      layoutParams = LinearLayout.LayoutParams(0, WRAP, 1f)
                   }
-                  root.addView(search)
+                  searchWrap.addView(search)
+                  root.addView(searchWrap)
 
                   val list = LinearLayout(this).apply {
                       orientation = LinearLayout.VERTICAL
@@ -1155,7 +1514,6 @@ jobs:
                       } else {
                           for (c in items) list.addView(historyRow(c) { fill(search.text.toString()) })
                       }
-                      applyFont(list)
                   }
 
                   search.addTextChangedListener(object : TextWatcher {
@@ -1181,7 +1539,7 @@ jobs:
                       orientation = LinearLayout.VERTICAL
                       layoutParams = LinearLayout.LayoutParams(0, WRAP, 1f)
                   }
-                  col.addView(tv(c.title.ifBlank { "محادثة" }, 15f, cText, true).apply {
+                  col.addView(tv(c.title.ifBlank { "محادثة" }, 15f, cText, bold = true).apply {
                       maxLines = 1
                       ellipsize = TextUtils.TruncateAt.END
                       textAlignment = View.TEXT_ALIGNMENT_TEXT_START
@@ -1190,8 +1548,8 @@ jobs:
                       textAlignment = View.TEXT_ALIGNMENT_TEXT_START
                   })
                   row.addView(col)
-                  row.addView(iconBtn("✏️", 16f) { renameChat(c, refresh) })
-                  row.addView(iconBtn("🗑", 16f) {
+                  row.addView(iconBtn(R.drawable.ic_edit, 17, 9) { renameChat(c, refresh) })
+                  row.addView(iconBtn(R.drawable.ic_trash, 17, 9) {
                       confirm("حذف المحادثة؟", "سيتم حذف هذه المحادثة نهائياً.") {
                           deleteChat(c)
                           refresh()
@@ -1207,7 +1565,7 @@ jobs:
                       setTextColor(Color.WHITE)
                       setPadding(dp(20), dp(12), dp(20), dp(12))
                   }
-                  val d = AlertDialog.Builder(this, AlertDialog.THEME_DEVICE_DEFAULT_DARK)
+                  AlertDialog.Builder(this, AlertDialog.THEME_DEVICE_DEFAULT_DARK)
                       .setTitle("إعادة تسمية")
                       .setView(et)
                       .setPositiveButton("حفظ") { _, _ ->
@@ -1220,12 +1578,10 @@ jobs:
                       }
                       .setNegativeButton("إلغاء", null)
                       .show()
-                  d.window?.decorView?.let { applyFont(it) }
               }
 
-              // ---------- شاشة الإعدادات ----------
               private fun section(title: String): TextView =
-                  tv(title, 13f, cAccent, true).apply { setPadding(dp(4), dp(20), dp(4), dp(8)) }
+                  tv(title, 13.5f, cAccent, bold = true).apply { setPadding(dp(4), dp(20), dp(4), dp(8)) }
 
               private fun field(hintText: String, value: String): EditText = EditText(this).apply {
                   this.hint = hintText
@@ -1244,7 +1600,7 @@ jobs:
               }
 
               private fun actionButton(label: String, bg: Int, onClick: () -> Unit): TextView =
-                  tv(label, 15f, Color.WHITE, true).apply {
+                  tv(label, 15f, Color.WHITE, bold = true).apply {
                       gravity = Gravity.CENTER
                       background = rounded(bg, 12)
                       setPadding(dp(16), dp(12), dp(16), dp(12))
@@ -1282,10 +1638,10 @@ jobs:
                   val bar = LinearLayout(this).apply {
                       orientation = LinearLayout.HORIZONTAL
                       gravity = Gravity.CENTER_VERTICAL
-                      setPadding(dp(4), dp(6), dp(4), dp(6))
+                      setPadding(dp(6), dp(6), dp(6), dp(6))
                   }
-                  bar.addView(iconBtn(backSymbol()) { leaveSettings() })
-                  bar.addView(tv("الإعدادات", 18f, cText, true).apply { setPadding(dp(4), 0, dp(4), 0) })
+                  bar.addView(iconBtn(R.drawable.ic_back, 22, 10) { leaveSettings() })
+                  bar.addView(tv("الإعدادات", 19f, cText, bold = false, useTitleFont = true).apply { setPadding(dp(6), 0, dp(6), 0) })
                   root.addView(bar)
                   root.addView(divider())
 
@@ -1298,7 +1654,6 @@ jobs:
                       addView(body)
                   })
 
-                  // --- الاتصال ---
                   body.addView(section("الاتصال بـ Gemini"))
                   val keyField = field("مفتاح API", apiKey).apply {
                       inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
@@ -1306,17 +1661,31 @@ jobs:
                   }
                   body.addView(keyField)
                   var shown = false
-                  body.addView(tv("👁 إظهار / إخفاء المفتاح", 13f, cMuted).apply {
+                  val toggleRow = LinearLayout(this).apply {
+                      orientation = LinearLayout.HORIZONTAL
+                      gravity = Gravity.CENTER_VERTICAL
                       setPadding(dp(4), dp(6), dp(4), dp(6))
+                      addView(ImageView(this@MainActivity).apply {
+                          setImageResource(R.drawable.ic_eye)
+                          layoutParams = LinearLayout.LayoutParams(dp(18), dp(18))
+                      })
+                      addView(tv("إظهار / إخفاء المفتاح", 13f, cMuted).apply { setPadding(dp(8), 0, 0, 0) })
                       setOnClickListener {
                           shown = !shown
                           keyField.transformationMethod = if (shown) null else PasswordTransformationMethod.getInstance()
                       }
-                  })
-                  body.addView(note("احصل على مفتاح مجاني من aistudio.google.com/apikey. يُحفظ على جهازك فقط، وتدخله مرة واحدة."))
-                  val modelField = field("اسم الموديل", modelName)
+                  }
+                  body.addView(toggleRow)
+                  body.addView(note("احصل على مفتاح مجاني من aistudio.google.com/apikey."))
+
+                  val modelField = field("اسم موديل المحادثة", modelName)
                   body.addView(modelField)
-                  body.addView(note("مثال: gemini-3.5-flash"))
+                  body.addView(note("الافتراضي الأسرع: gemini-2.5-flash"))
+
+                  val imgModelField = field("اسم موديل إنشاء الصور", imageModelName)
+                  body.addView(imgModelField)
+                  body.addView(note("الافتراضي: gemini-2.5-flash-image-preview"))
+
                   val testResult = tv("", 13f, cMuted).apply {
                       textAlignment = View.TEXT_ALIGNMENT_TEXT_START
                       setPadding(dp(4), dp(6), dp(4), dp(6))
@@ -1324,7 +1693,7 @@ jobs:
                   }
                   body.addView(actionButton("اختبار الاتصال", cSurface2) {
                       val k = keyField.text.toString().trim()
-                      val m = modelField.text.toString().trim().ifEmpty { "gemini-3.5-flash" }
+                      val m = modelField.text.toString().trim().ifEmpty { "gemini-2.5-flash" }
                       if (k.isEmpty()) {
                           testResult.text = "أدخل المفتاح أولاً"
                           testResult.setTextColor(cDanger)
@@ -1352,7 +1721,7 @@ jobs:
                               val code = conn.responseCode
                               if (code == 200) {
                                   ok = true
-                                  msg = "✅ المفتاح والموديل يعملان بنجاح"
+                                  msg = "المفتاح والموديل يعملان بنجاح"
                               } else {
                                   msg = friendlyError(code, conn.errorStream?.bufferedReader()?.readText() ?: "")
                               }
@@ -1371,7 +1740,6 @@ jobs:
                   })
                   body.addView(testResult)
 
-                  // --- السلوك ---
                   body.addView(section("سلوك الذكاء الاصطناعي"))
                   val instrField = field("تعليمات مخصصة (اختياري)", instructions).apply {
                       inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE
@@ -1379,7 +1747,6 @@ jobs:
                       gravity = Gravity.TOP
                   }
                   body.addView(instrField)
-                  body.addView(note("مثال: أجب دائماً بالعربية وباختصار. تُرسل مع كل محادثة."))
                   val tempLabel = tv("الإبداع (Temperature): ${fmt1(temperature)}", 14f).apply {
                       setPadding(dp(4), dp(12), dp(4), 0)
                       textAlignment = View.TEXT_ALIGNMENT_TEXT_START
@@ -1389,14 +1756,8 @@ jobs:
                       tempLabel.text = "الإبداع (Temperature): ${fmt1(p / 10f)}"
                   }
                   body.addView(tempBar)
-                  body.addView(note("قيمة منخفضة = إجابات دقيقة، قيمة عالية = إجابات أكثر إبداعاً."))
 
-                  // --- المظهر ---
                   body.addView(section("المظهر"))
-                  body.addView(tv("الثيم: أسود ليلي 🌙", 14f).apply {
-                      setPadding(dp(4), dp(4), dp(4), dp(8))
-                      textAlignment = View.TEXT_ALIGNMENT_TEXT_START
-                  })
                   val sample = tv("هذا نص تجريبي لحجم الخط", textSizeSp.toFloat()).apply {
                       setPadding(dp(14), dp(10), dp(14), dp(10))
                       background = rounded(cSurface2, 12)
@@ -1414,23 +1775,22 @@ jobs:
                   body.addView(sizeBar)
                   body.addView(sample)
 
-                  // --- البيانات ---
                   body.addView(section("البيانات"))
                   body.addView(note("عدد المحادثات المحفوظة: ${chats.size}"))
-                  body.addView(actionButton("🗑 حذف كل المحادثات", Color.parseColor("#3A1515")) {
+                  body.addView(actionButton("حذف كل المحادثات", Color.parseColor("#3A1515")) {
                       confirm("حذف كل المحادثات؟", "لا يمكن التراجع عن هذا الإجراء.") {
                           for (c in chats.toList()) deleteChat(c)
                           toast("تم الحذف")
                       }
                   })
 
-                  // --- حول ---
                   body.addView(section("حول"))
-                  body.addView(note("AI Box 1.0 — مدعوم بـ Google Gemini"))
+                  body.addView(note("AI Box 1.1 — مدعوم بـ Google Gemini"))
 
                   settingsSaver = {
                       apiKey = keyField.text.toString()
                       modelName = modelField.text.toString()
+                      imageModelName = imgModelField.text.toString()
                       instructions = instrField.text.toString().trim()
                       temperature = tempBar.progress / 10f
                       textSizeSp = sizeBar.progress + 12
