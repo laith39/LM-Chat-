@@ -871,8 +871,7 @@ jobs:
 
               private fun renderMarkdown(src: String): CharSequence {
                   val out = SpannableStringBuilder()
-                  val lines = src.split("
-")
+                  val lines = src.split("\n")
                   var inCode = false
                   for ((idx, raw) in lines.withIndex()) {
                       var line = raw
@@ -902,8 +901,7 @@ jobs:
                               out.setSpan(RelativeSizeSpan(size), start, out.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
                           }
                       }
-                      if (idx < lines.size - 1) out.append("
-")
+                      if (idx < lines.size - 1) out.append("\n")
                   }
                   return out
               }
@@ -1130,8 +1128,7 @@ jobs:
                   pending.clear()
                   refreshPreview()
                   if (chat.msgs.isEmpty()) {
-                      chat.title = if (typed.isNotEmpty()) typed.replace("
-", " ").take(40) else "محادثة بالصور"
+                      chat.title = if (typed.isNotEmpty()) typed.replace("\n", " ").take(40) else "محادثة بالصور"
                   }
                   chat.msgs.add(Msg("user", typed, names))
                   chat.updated = System.currentTimeMillis()
@@ -1428,9 +1425,7 @@ jobs:
                       code == 503 -> "الخادم مشغول حالياً، أعد المحاولة بعد قليل."
                       else -> ""
                   }
-                  return "خطأ ($code)
-$msg
-$hint".trim()
+                  return "خطأ ($code)\n$msg\n$hint".trim()
               }
 
               private fun showHistory() {
